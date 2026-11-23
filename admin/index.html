@@ -85,6 +85,23 @@
 
   <section class="section" id="serverDiagnosticsSection">
     <div class="section-title"><h2>サーバー共通障害ログ</h2><span id="serverDiagStatus" class="status off">未取得</span></div>
+    <div class="prompt-panel" id="errorTriagePanel" style="margin-bottom:16px">
+      <div class="section-title"><h2>全エラー検知・判定ダッシュボード</h2><span id="errorTriageStatus" class="status off">未取得</span></div>
+      <div class="notice">Control D1に届いた<b>全店舗・全種類の失敗ログ</b>を集計します。初期状態は「未確認」。ネットワーク不通も記録し、確認後に「問題なし」や「監視除外」を指定できます。除外後も履歴は残ります。最大30日間のD1受信ログが対象で、未送信のログは含みません。</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px">
+        <label>期間<select id="errorTriageDays" style="display:block;padding:10px"><option value="1">直近24時間</option><option value="7" selected>直近7日</option><option value="30">直近30日</option></select></label>
+        <label style="flex:1;min-width:130px">店舗ID（空欄なら全店舗）<input id="errorTriageStore" maxlength="32" placeholder="全店舗" style="display:block;padding:10px;width:100%" /></label>
+        <label>記録元<select id="errorTriageSource" style="display:block;padding:10px"><option value="">すべて</option><option value="client">アプリ</option><option value="control">サーバー</option></select></label>
+        <button class="btn sec" id="errorTriageLoadBtn" type="button">全エラーを集計</button>
+      </div>
+      <div id="errorTriageSummary" class="grid" style="margin-top:12px"></div>
+      <div id="errorTriageNote" class="notice" role="status">未取得です。</div>
+      <div id="errorTriageRows" class="table-wrap" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+        <button class="btn sec" id="errorTriagePrev" type="button" disabled>前の50件</button>
+        <button class="btn sec" id="errorTriageNext" type="button" disabled>次の50件</button>
+      </div>
+    </div>
     <div class="notice">API入口・Control・AIポイント消費・課金Webhookの共通診断履歴です。<b>保存期間365日（直近30日 D1、31〜365日 R2圧縮保管）</b>。過去365日の任意の連続31日間を、店舗ID・追跡IDで検索できます。運営管理トークンが必要な読取専用機能です。購入・付与・残高変更は行いません。</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px">
       <label for="serverDiagStoreId" style="flex:1;min-width:130px">店舗ID（共通ログはplatform）
@@ -704,5 +721,6 @@
   });
 })();
 </script>
+<script src="./error-triage.js"></script>
 </body>
 </html>

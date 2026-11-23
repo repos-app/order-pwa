@@ -27,6 +27,7 @@ Google Playでは端末外へ送信される一時処理データもフォーム
 | 画像検索語 | メニュー画像の検索文字列 | Pixabay画像検索利用時 | Pixabayへ送信 | アプリ機能 | 原則として店舗に紐付けない | Pixabay契約・実挙動を最終確認 |
 | AI入力 | 在庫画像、翻訳対象の商品文字列 | AI機能利用時 | サービス管理のCloudflare Workers AIへ送信。店舗側APIキーは使用しない | 在庫解析、翻訳 | 店舗内容に紐付き得る | Cloudflare Workers AIの契約・保持・データ取扱いを最終確認 |
 | セキュリティ情報 | ログイン／登録元、試行時刻 | 必須 | 生の接続元は永続化せず、環境別salt付きhashをD1保存 | 不正利用防止 | 擬似識別子として扱う | 広告利用なし |
+| アプリ診断情報 | 機能名・操作種別・結果・分類済みエラーコード・処理時間・発生日時・追跡用ランダムID・通信方式・再試行回数・アプリバージョン | エラー・遅延発生時、自動送信または利用者による手動送信 | 端末内の一時ログと認証済みサーバーの運用診断DB（`operational_diagnostics`）。オーナーが管理画面から確認できる範囲あり | 障害解析、性能・接続品質改善、セキュリティ調査 | 店舗IDに紐付き得る。アカウントとの間接的な関連も考慮 | 広告追跡なし。クライアントは任意の例外本文やBearer認証情報を送信しない設計だが、公開版の動的検査は別途必要 |
 | 認証トークン | 15分アクセストークン、更新トークン | 必須 | 端末Keychain／Keystoreの別キー、APIへ送信。D1は更新トークンのSHA-256ハッシュと失効状態だけを保存 | 認証、セッション更新・失効 | あり | 生トークンをD1・ログ・監査へ保存しない。更新時にローテーション |
 | 同意履歴 | 利用規約・プライバシーポリシーの同意バージョン、新規店舗登録時の同意日時 | 必須 | Cloudflare D1（settings） | 契約・同意記録、サポート、紛争対応 | 店舗に紐付く | 広告共有・追跡なし |
 
@@ -42,6 +43,7 @@ Google Playでは端末外へ送信される一時処理データもフォーム
 ## App Store Connect回答の暫定案
 
 - Data linked to the user: Name、Email Address、Phone Number、User ID、Purchase History、Photos、Precise Location、Other User Contentは、店舗・従業員・顧客レコードに結び付く可能性があるため原則Yes
+- Diagnostics: **Performance Data**（リクエスト処理時間）と **Other Diagnostic Data**（分類済みエラー・通信状態・trace ID・アプリ版等）を申告候補に追加。少なくとも店舗IDと結び付く実装のため「個人と結び付かない」と即断しない。Crash DataはOSのクラッシュレポートをアプリ自身またはSDKが収集・送信する実態を最終確認してから判断し、単なるJSエラー記録と同一視しない
 - Tracking: No
 - Purposes: App Functionality、Account Management。セキュリティ用途の技術情報は該当する目的へ分類
 - Privacy Policy URL: 公開される`/app/privacy.html`
@@ -62,5 +64,11 @@ Google Playでは端末外へ送信される一時処理データもフォーム
 | Resend | 宛先・本文・配信ログの保持期間とDPA |
 | Cloudflare Workers AI | AI入力データの利用・保持設定、DPA、個人情報や顔画像を不要に送らない運用 |
 | Pixabay | 検索語・アクセスログの取扱い |
+
+## 2026-11-22｜運用エラー自動収集を踏まえた追加監査
+
+- 現行 `mobile-app/web/api.js` の `API.reportDiagnostic` は、`traceId`、`feature`、`operation`、`outcome`、`errorCode`、`durationMs`、`eventId`、`occurredAt`、`transport`、`attemptCount`、`appVersion` を正規化し、店舗IDに紐付けて記録する。WARN/ERROR/FATALの自動送信および管理画面からの手動送信がある。これはリリース審査で考慮すべき「診断情報の収集」であり、従来の「SDK広告なし」だけを根拠にData Not Collectedとは申告しない。
+- 公開済み/アプリ内プライバシーポリシーは端末・ブラウザ・障害解析の技術情報を概括しているが、**自動送信の詳細説明が必要かどうかは法務判断**。本文や同意バージョンの実運用変更をこのデータマップ更新だけで実施済みと扱わない。
+- この資料はApp Store Connect申告の草案であり、Appleの現行フォームと最終署名済みアプリ、実接続SDKの個人情報処理の確認を経てから本人が確定する。診断情報の追加を根拠にAppleが公開を禁止したとは主張しない。
 
 この文書は入力根拠であり法的助言ではない。ストア提出時には実際に有効化した機能、各管理画面の設定、最新SDKのprivacy manifestをArchive／AABから再照合する。

@@ -301,6 +301,8 @@
       setDiagMenuLock(true);
       var en=!!(window.I18n&&typeof I18n.lang==='function'&&I18n.lang()==='en');
       var sending=status&&status.sending===true;
+      var offline=typeof navigator!=='undefined'&&navigator.onLine===false;
+      var transportFailed=!sending&&/^(client_transport_failure|client_timeout)$/.test(String(status&&status.lastFailureCode||''));
       var text=document.getElementById('diagUploadText');
       var spinner=document.getElementById('diagUploadSpinner');
       var retry=document.getElementById('diagUploadRetry');
@@ -312,6 +314,8 @@
       later.textContent=en?'Continue and retry later':'後で再試行して操作を続行';
       document.getElementById('diagUploadTitle').textContent=sending
         ?(en?'Communicating with server…':'サーバーと通信中…')
+        :offline?(en?'No network connection':'ネットワークに接続できません')
+        :transportFailed?(en?'Could not connect to the server':'サーバーに接続できませんでした')
         :(en?'Server communication interrupted':'サーバーとの通信を完了できませんでした');
       if(sending)text.textContent=en?'Please wait while we connect to the server.':'サーバーと通信しています。しばらくお待ちください。';
       else text.textContent=en?'Unable to complete communication. Retry, or continue and try again later.':'通信を完了できませんでした。再試行するか、後で操作を続行してください。';

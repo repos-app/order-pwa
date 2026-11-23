@@ -832,11 +832,12 @@
     },
     {
       "id": "IZK-UT-161",
-      "revision": 1,
+      "revision": 2,
+      "changeReason": "Align the business oracle marker with the expanded existing Native index/manage plus Web/TEST test name; the neutral status and ACK requirements remain unchanged.",
       "sourceRequirements": [
         "IZK-UT-161"
       ],
-      "provenance": "User requested a neutral 'communicating with server' status instead of 'sending error logs' while the client diagnostic upload is pending. Existing delivered-event ACK/failed retry must still control navigation and local retention across Native, PROD Web and TEST Web.",
+      "provenance": "User requested a neutral 'communicating with server' status instead of 'sending error logs' while the client diagnostic upload is pending. Existing delivered-event ACK/failed retry must still control navigation and local retention across Native, PROD Web and TEST Web. November 23 release review confirmed the renamed expanded oracle tests the same behavior across both Native entrypoints and hosted Web/TEST.",
       "risk": "P1",
       "scope": [
         {
@@ -910,7 +911,7 @@
         },
         {
           "path": "test/auto-ci/client-diagnostic-delivery.test.mjs",
-          "marker": "Native/Web/TEST menu upload blocks all controls and back navigation until ACK",
+          "marker": "Native index/manage, Web and TEST menu upload blocks controls until ACK with truthful error states",
           "lane": "business"
         }
       ],
@@ -1601,6 +1602,844 @@
           "id": "rejected-password-old-job",
           "path": "test/auto-ci/configuration-cross-live-data-admin-transaction-reset-browser.test.mjs",
           "marker": "DATA-RESET-BAD-PASSWORD-NO-JOB-AND-UI-RECOVERY"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-230",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-230"
+      ],
+      "provenance": "Owner acceptance: included VAT and service charge monetary values must be parenthesized; entry/extension/VIP fees must be shown in My orders only when actually billed and counted once. Applies to Native, hosted Web and customer QR.",
+      "risk": "P1",
+      "scope": [
+        {
+          "path": "docs/order/index.html",
+          "start": "      <div id=\"stEntryRow\" style=\"display:none;justify-content:space-between;font-size:14px;color:var(--text-2);\">",
+          "end": "      <div id=\"stTotalRow\" style=\"display:flex;justify-content:space-between;font-weight:900;font-size:17px;border-top:2px solid var(--border);padding-top:10px;margin-top:6px;\">"
+        },
+        {
+          "path": "docs/order/index.html",
+          "start": "  <script src=\"../public/order-app.js?v=8\"></script>",
+          "end": "  <script src=\"../public/help.js?v=1\"></script>"
+        },
+        {
+          "path": "docs/public/order-app.js",
+          "start": "      stTitle:'My orders', stSubLbl:'Subtotal', stSvcInclLbl:'Service charge (included)', stSvcExclLbl:'Service charge', stTaxInclLbl:'{tax} (included)', stTaxExclLbl:'{tax}', stEntryLbl:'Entry fee', stExtensionLbl:'Extension fee', stVipLbl:'VIP base charge', stVipExtensionLbl:'VIP extension', stTotalLbl:'Unpaid total', stRefresh:'Refresh', stEmpty:'No orders yet for this table.', stPending:'Preparing', stServed:'Served',",
+          "end": "      taxInclText:'Prices include {tax} {v}%.', taxExclText:'{tax} {v}% will be added at checkout.',"
+        },
+        {
+          "path": "docs/public/order-app.js",
+          "start": "      stTitle:'注文状況', stSubLbl:'小計', stSvcInclLbl:'うちサービス料（内税）', stSvcExclLbl:'サービス料', stTaxInclLbl:'うち{tax}（内税）', stTaxExclLbl:'{tax}', stEntryLbl:'入場料', stExtensionLbl:'延長料', stVipLbl:'VIP基本料金', stVipExtensionLbl:'VIP延長料金', stTotalLbl:'未会計 合計', stRefresh:'更新', stEmpty:'この卓の注文はまだありません。', stPending:'準備中', stServed:'提供済み',",
+          "end": "      taxInclText:'表示価格は{tax}{v}%込みです。', taxExclText:'お会計時に別途{tax}{v}%を頂戴いたします。',"
+        },
+        {
+          "path": "docs/public/order-app.js",
+          "start": "    [['Entry','stEntryLbl'],['Extension','stExtensionLbl'],['Vip','stVipLbl'],['VipExtension','stVipExtensionLbl']].forEach(function(pair){",
+          "end": "    $('stTotalLbl').textContent = x.stTotalLbl;"
+        },
+        {
+          "path": "docs/public/order-app.js",
+          "start": "    ['Entry','Extension','Vip','VipExtension'].forEach(function(key){$('st'+key+'Row').style.display='none';});",
+          "end": "    $('stTotalVal').textContent = '—';"
+        },
+        {
+          "path": "docs/public/order-app.js",
+          "start": "      if (b.service > 0) { $('stSvcRow').style.display = 'flex'; $('stSvcVal').textContent = String(state.settings.serviceInclusive)==='true' ? '(' + money(b.service) + ')' : money(b.service); }",
+          "end": "    }).catch(function (e) { $('stBody').innerHTML = '<div style=\"text-align:center;color:var(--red);padding:14px;\">' + escHtml(apiErrorText(e)) + '</div>'; });"
+        },
+        {
+          "path": "docs/yuwaku/app.js",
+          "start": "      stTitle:'My orders', stSubLbl:'Subtotal', stSvcInclLbl:'Service charge (included)', stSvcExclLbl:'Service charge', stTaxInclLbl:'{tax} (included)', stTaxExclLbl:'{tax}', stEntryLbl:'Entry fee', stExtensionLbl:'Extension fee', stVipLbl:'VIP base charge', stVipExtensionLbl:'VIP extension', stTotalLbl:'Unpaid total', stRefresh:'Refresh', stEmpty:'No orders yet for this table.', stPending:'Preparing', stServed:'Served',",
+          "end": "      taxInclText:'Prices include {tax} {v}%.', taxExclText:'{tax} {v}% will be added at checkout.',"
+        },
+        {
+          "path": "docs/yuwaku/app.js",
+          "start": "      stTitle:'注文状況', stSubLbl:'小計', stSvcInclLbl:'うちサービス料（内税）', stSvcExclLbl:'サービス料', stTaxInclLbl:'うち{tax}（内税）', stTaxExclLbl:'{tax}', stEntryLbl:'入場料', stExtensionLbl:'延長料', stVipLbl:'VIP基本料金', stVipExtensionLbl:'VIP延長料金', stTotalLbl:'未会計 合計', stRefresh:'更新', stEmpty:'この卓の注文はまだありません。', stPending:'準備中', stServed:'提供済み',",
+          "end": "      taxInclText:'表示価格は{tax}{v}%込みです。', taxExclText:'お会計時に別途{tax}{v}%を頂戴いたします。',"
+        },
+        {
+          "path": "docs/yuwaku/app.js",
+          "start": "    [['Entry','stEntryLbl'],['Extension','stExtensionLbl'],['Vip','stVipLbl'],['VipExtension','stVipExtensionLbl']].forEach(function(pair){",
+          "end": "    $('stTotalLbl').textContent = x.stTotalLbl;"
+        },
+        {
+          "path": "docs/yuwaku/app.js",
+          "start": "    ['Entry','Extension','Vip','VipExtension'].forEach(function(key){$('st'+key+'Row').style.display='none';});",
+          "end": "    $('stTotalVal').textContent = '—';"
+        },
+        {
+          "path": "docs/yuwaku/app.js",
+          "start": "      if (b.service > 0) { $('stSvcRow').style.display = 'flex'; $('stSvcVal').textContent = String(state.settings.serviceInclusive)==='true' ? '(' + money(b.service) + ')' : money(b.service); }",
+          "end": "    }).catch(function (e) { $('stBody').innerHTML = '<div style=\"text-align:center;color:var(--red);padding:14px;\">' + escHtml(apiErrorText(e)) + '</div>'; });"
+        },
+        {
+          "path": "docs/yuwaku/index.html",
+          "start": "      <div id=\"stEntryRow\" style=\"display:none;justify-content:space-between;font-size:14px;color:var(--text-2);\">",
+          "end": "      <div id=\"stTotalRow\" style=\"display:flex;justify-content:space-between;font-weight:900;font-size:17px;border-top:2px solid var(--border);padding-top:10px;margin-top:6px;\">"
+        },
+        {
+          "path": "docs/yuwaku/index.html",
+          "start": "  <script src=\"./app.js?v=order-fees2\"></script>",
+          "end": "  <script src=\"./help.js?v=auth2\"></script>"
+        },
+        {
+          "path": "docs/yuwaku/index.html",
+          "start": "        { ja: '⑤ 📋注文状況で注文内容・小計・サービス料・税・入場料・延長料・VIP料金・未払い合計を確認できます。内税は金額も括弧で示し、合計へ重ねて加算されません。発生しない料金は表示しません。税の名称は店舗設定に従います。', en: '⑤ Use 📋 to see orders, subtotal, service charge, tax, applicable entry, extension and VIP charges, and unpaid total. Included amounts appear in parentheses and are not added twice. Charges not incurred are hidden.' },",
+          "end": "        { ja: '⑥ ⭐評価ボタンから星評価とコメントを送信できます。', en: '⑥ Use ⭐ to send a star rating and comment.' },"
+        },
+        {
+          "path": "docs/yuwaku/test/app.js",
+          "start": "      stTitle:'My orders', stSubLbl:'Subtotal', stSvcInclLbl:'Service charge (included)', stSvcExclLbl:'Service charge', stTaxInclLbl:'{tax} (included)', stTaxExclLbl:'{tax}', stEntryLbl:'Entry fee', stExtensionLbl:'Extension fee', stVipLbl:'VIP base charge', stVipExtensionLbl:'VIP extension', stTotalLbl:'Unpaid total', stRefresh:'Refresh', stEmpty:'No orders yet for this table.', stPending:'Preparing', stServed:'Served',",
+          "end": "      taxInclText:'Prices include {tax} {v}%.', taxExclText:'{tax} {v}% will be added at checkout.',"
+        },
+        {
+          "path": "docs/yuwaku/test/app.js",
+          "start": "      stTitle:'注文状況', stSubLbl:'小計', stSvcInclLbl:'うちサービス料（内税）', stSvcExclLbl:'サービス料', stTaxInclLbl:'うち{tax}（内税）', stTaxExclLbl:'{tax}', stEntryLbl:'入場料', stExtensionLbl:'延長料', stVipLbl:'VIP基本料金', stVipExtensionLbl:'VIP延長料金', stTotalLbl:'未会計 合計', stRefresh:'更新', stEmpty:'この卓の注文はまだありません。', stPending:'準備中', stServed:'提供済み',",
+          "end": "      taxInclText:'表示価格は{tax}{v}%込みです。', taxExclText:'お会計時に別途{tax}{v}%を頂戴いたします。',"
+        },
+        {
+          "path": "docs/yuwaku/test/app.js",
+          "start": "    [['Entry','stEntryLbl'],['Extension','stExtensionLbl'],['Vip','stVipLbl'],['VipExtension','stVipExtensionLbl']].forEach(function(pair){",
+          "end": "    $('stTotalLbl').textContent = x.stTotalLbl;"
+        },
+        {
+          "path": "docs/yuwaku/test/app.js",
+          "start": "    ['Entry','Extension','Vip','VipExtension'].forEach(function(key){$('st'+key+'Row').style.display='none';});",
+          "end": "    $('stTotalVal').textContent = '—';"
+        },
+        {
+          "path": "docs/yuwaku/test/app.js",
+          "start": "      if (b.service > 0) { $('stSvcRow').style.display = 'flex'; $('stSvcVal').textContent = String(state.settings.serviceInclusive)==='true' ? '(' + money(b.service) + ')' : money(b.service); }",
+          "end": "    }).catch(function (e) { $('stBody').innerHTML = '<div style=\"text-align:center;color:var(--red);padding:14px;\">' + escHtml(apiErrorText(e)) + '</div>'; });"
+        },
+        {
+          "path": "docs/yuwaku/test/index.html",
+          "start": "      <div id=\"stEntryRow\" style=\"display:none;justify-content:space-between;font-size:14px;color:var(--text-2);\">",
+          "end": "      <div id=\"stTotalRow\" style=\"display:flex;justify-content:space-between;font-weight:900;font-size:17px;border-top:2px solid var(--border);padding-top:10px;margin-top:6px;\">"
+        },
+        {
+          "path": "docs/yuwaku/test/index.html",
+          "start": "  <script src=\"./app.js?v=order-fees2\"></script>",
+          "end": "  <script src=\"./help.js?v=auth2\"></script>"
+        },
+        {
+          "path": "docs/yuwaku/test/index.html",
+          "start": "        { ja: '⑤ 📋注文状況で注文内容・小計・サービス料・税・入場料・延長料・VIP料金・未払い合計を確認できます。内税は金額も括弧で示し、合計へ重ねて加算されません。発生しない料金は表示しません。税の名称は店舗設定に従います。', en: '⑤ Use 📋 to see orders, subtotal, service charge, tax, applicable entry, extension and VIP charges, and unpaid total. Included amounts appear in parentheses and are not added twice. Charges not incurred are hidden.' },",
+          "end": "        { ja: '⑥ ⭐評価ボタンから星評価とコメントを送信できます。', en: '⑥ Use ⭐ to send a star rating and comment.' },"
+        },
+        {
+          "path": "mobile-app/web/app.js",
+          "start": "      stTitle:'My orders', stSubLbl:'Subtotal', stSvcInclLbl:'Service charge (included)', stSvcExclLbl:'Service charge', stTaxInclLbl:'{tax} (included)', stTaxExclLbl:'{tax}', stEntryLbl:'Entry fee', stExtensionLbl:'Extension fee', stVipLbl:'VIP base charge', stVipExtensionLbl:'VIP extension', stTotalLbl:'Unpaid total', stRefresh:'Refresh', stEmpty:'No orders yet for this table.', stPending:'Preparing', stServed:'Served',",
+          "end": "      taxInclText:'Prices include {tax} {v}%.', taxExclText:'{tax} {v}% will be added at checkout.',"
+        },
+        {
+          "path": "mobile-app/web/app.js",
+          "start": "      stTitle:'注文状況', stSubLbl:'小計', stSvcInclLbl:'うちサービス料（内税）', stSvcExclLbl:'サービス料', stTaxInclLbl:'うち{tax}（内税）', stTaxExclLbl:'{tax}', stEntryLbl:'入場料', stExtensionLbl:'延長料', stVipLbl:'VIP基本料金', stVipExtensionLbl:'VIP延長料金', stTotalLbl:'未会計 合計', stRefresh:'更新', stEmpty:'この卓の注文はまだありません。', stPending:'準備中', stServed:'提供済み',",
+          "end": "      taxInclText:'表示価格は{tax}{v}%込みです。', taxExclText:'お会計時に別途{tax}{v}%を頂戴いたします。',"
+        },
+        {
+          "path": "mobile-app/web/app.js",
+          "start": "    [['Entry','stEntryLbl'],['Extension','stExtensionLbl'],['Vip','stVipLbl'],['VipExtension','stVipExtensionLbl']].forEach(function(pair){",
+          "end": "    $('stTotalLbl').textContent = x.stTotalLbl;"
+        },
+        {
+          "path": "mobile-app/web/app.js",
+          "start": "    ['Entry','Extension','Vip','VipExtension'].forEach(function(key){$('st'+key+'Row').style.display='none';});",
+          "end": "    $('stTotalVal').textContent = '—';"
+        },
+        {
+          "path": "mobile-app/web/app.js",
+          "start": "      if (b.service > 0) { $('stSvcRow').style.display = 'flex'; $('stSvcVal').textContent = String(state.settings.serviceInclusive)==='true' ? '(' + money(b.service) + ')' : money(b.service); }",
+          "end": "    }).catch(function (e) { $('stBody').innerHTML = '<div style=\"text-align:center;color:var(--red);padding:14px;\">' + escHtml(apiErrorText(e)) + '</div>'; });"
+        },
+        {
+          "path": "mobile-app/web/order-entry.html",
+          "start": "      <div id=\"stEntryRow\" style=\"display:none;justify-content:space-between;font-size:14px;color:var(--text-2);\">",
+          "end": "      <div id=\"stTotalRow\" style=\"display:flex;justify-content:space-between;font-weight:900;font-size:17px;border-top:2px solid var(--border);padding-top:10px;margin-top:6px;\">"
+        },
+        {
+          "path": "mobile-app/web/order-entry.html",
+          "start": "        { ja: '⑤ 📋注文状況で注文内容・小計・サービス料・税・入場料・延長料・VIP料金・未払い合計を確認できます。内税は金額も括弧で示し、合計へ重ねて加算されません。発生しない料金は表示しません。税の名称は店舗設定に従います。', en: '⑤ Use 📋 to see your orders, subtotal, service charge, tax, applicable entry, extension and VIP charges, and unpaid total. Included amounts appear in parentheses and are not added twice. Charges not incurred are hidden. Tax naming follows the store settings.' },",
+          "end": "        { ja: '⑥ ⭐評価ボタンから星評価とコメントを送信できます。', en: '⑥ Use ⭐ to send a star rating and comment.' },"
+        }
+      ],
+      "expected": {
+        "includedTax": {
+          "taxAmount": "(₱10.71)",
+          "total": 780,
+          "additive": false
+        },
+        "chargeAbsent": {
+          "entryVisible": false,
+          "extensionVisible": false,
+          "vipVisible": false,
+          "total": 100
+        },
+        "externalTax": {
+          "taxAmount": "₱13.20",
+          "total": 123.2
+        }
+      },
+      "preserve": [
+        "single application of included VAT/service",
+        "only positive billed fees visible",
+        "all native/hosted/QR order surfaces synchronized",
+        "JA/EN labels"
+      ],
+      "oracles": [
+        {
+          "path": "test/auto-ci/order-status-fee-breakdown-browser.test.mjs",
+          "marker": "Every native, hosted and public QR order surface has the same billed-fee rows",
+          "lane": "auto"
+        },
+        {
+          "path": "test/auto-ci/order-status-fee-breakdown-browser.test.mjs",
+          "marker": "My orders: included values are parenthesized",
+          "lane": "web"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "non-vip-fees-hidden",
+          "path": "test/auto-ci/order-status-fee-breakdown-browser.test.mjs",
+          "marker": "non-VIP and disabled fees hidden; included amounts bracketed"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-231",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-231"
+      ],
+      "provenance": "Owner acceptance: entry fee follows registered guests, VIP base is seat-setting controlled, correction UI remains single-line and plus/minus adjusts extension counts, across all 3 Orders surfaces.",
+      "risk": "P1",
+      "scope": [
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "    /* Entry fee has two action buttons, so all three cells fit on one row. */",
+          "end": "      .tg-fees-included .tg-fees-actions{display:none;}"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "    .charge-stepper{display:flex;align-items:stretch;gap:10px;margin-bottom:8px;}",
+          "end": "    .entry-time-date{display:flex;gap:6px;align-items:start;min-width:0;}"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "      <div id=\"chargeCorrectionStepper\" class=\"charge-stepper\" role=\"group\" aria-labelledby=\"chargeCorrectionValueLbl\" hidden>",
+          "end": "      <p id=\"chargeCorrectionHint\" style=\"font-size:12px;color:#64748b;margin:0 0 10px;line-height:1.5;\"></p>"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "      if(correctionIsBlocked(table)||!['extension_delta','vip_extension_delta'].includes(kind))return;",
+          "end": "      var amount=rows.reduce(function(sum,o){return sum+(Number(o.price)||0);},0);"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "      input.hidden=ext;",
+          "end": "      document.getElementById('chargeCorrectionReason').value='';"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "    function syncChargeCorrectionStepper(){",
+          "end": "    window.closeChargeCorrection=function(){"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "      chargeCorrectionSaving=true;btn.disabled=true;btn.textContent=t().processing;err.textContent='';",
+          "end": "      API.post('correctChargeLine',{token:TOKEN,table:edit.table,kind:edit.kind,"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "        if(ext)syncChargeCorrectionStepper();",
+          "end": "        btn.textContent=lang==='en'?'Correct and recalculate':'訂正して再計算';});"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "          [t().extFeeLbl, charges.extensionFee, false]",
+          "end": "        html += '<div class=\"tg-fees\" aria-label=\"'+esc(lang==='en'?'Checkout charge breakdown':'会計料金内訳')+'\">'"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "          // Entry fees follow the registered headcount; no direct amount edit.",
+          "end": "          var feeEdit=feeKind?'<button type=\"button\" class=\"entry-edit-btn fee-charge-edit\" title=\"'+esc(lang==='en'?'Correct charge':'料金訂正')+'\" aria-label=\"'+esc(lang==='en'?'Correct charge':'料金訂正')+'\" onclick=\"openChargeCorrection('+esc(JSON.stringify(tn))+','+esc(JSON.stringify(feeKind))+')\">✎</button>':'';"
+        },
+        {
+          "path": "docs/yuwaku/admin.html",
+          "start": "        { ja: '⑦ 入場料の明細行にある「入場時間」で入場時刻を修正できます。「人数訂正」で人数を変更すると入場料は自動再計算されるため、入場料の金額を直接編集するボタンはありません。年・月・日・時（24時間）・分を選んで「保存して料金を再計算」を押すと、店舗のタイムゾーンで通常/VIP延長料金を再計算し、注文の記録日時は変更しません。商品明細および通常・VIPの延長回数は訂正できますが、VIP基本料金は席の設定に従って自動計算され、注文管理では変更できません。', en: '⑦ Use Entry time on the entry-fee line to correct the visit clock. Changing guests with Correct guests recalculates entry fees automatically; there is no direct entry-fee amount edit button. Choose Year, Month, Day, Hour (24h), and Minute and save to recalculate standard/VIP extensions in the store time zone without changing order timestamps. Order items and standard/VIP extension counts can be corrected. The VIP base charge is calculated from seat settings and cannot be edited in Orders.' },",
+          "end": "        { ja: '⑧ 商品明細の訂正では数量と訂正理由のみ変更できます。注文済みの単価は変更できません。数量0はその商品の全数取消となり、最後の1商品を取り消す場合は既存の注文取消と承認フローへ進みます。別端末で変更された場合は再読込してから訂正してください。', en: '⑧ Correcting an ordered item changes only quantity and the required reason; the original unit price cannot be edited. Quantity zero cancels all units of that item. For the last item, use the existing whole-order void and approval flow. Reload before correcting an order changed on another device.' }"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "    /* Entry fee has two action buttons, so all three cells fit on one row. */",
+          "end": "      .tg-fees-included .tg-fees-actions{display:none;}"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "    .charge-stepper{display:flex;align-items:stretch;gap:10px;margin-bottom:8px;}",
+          "end": "    .entry-time-date{display:flex;gap:6px;align-items:start;min-width:0;}"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "      <div id=\"chargeCorrectionStepper\" class=\"charge-stepper\" role=\"group\" aria-labelledby=\"chargeCorrectionValueLbl\" hidden>",
+          "end": "      <p id=\"chargeCorrectionHint\" style=\"font-size:12px;color:#64748b;margin:0 0 10px;line-height:1.5;\"></p>"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "      if(correctionIsBlocked(table)||!['extension_delta','vip_extension_delta'].includes(kind))return;",
+          "end": "      var amount=rows.reduce(function(sum,o){return sum+(Number(o.price)||0);},0);"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "      input.hidden=ext;",
+          "end": "      document.getElementById('chargeCorrectionReason').value='';"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "    function syncChargeCorrectionStepper(){",
+          "end": "    window.closeChargeCorrection=function(){"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "      chargeCorrectionSaving=true;btn.disabled=true;btn.textContent=t().processing;err.textContent='';",
+          "end": "      API.post('correctChargeLine',{token:TOKEN,table:edit.table,kind:edit.kind,"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "        if(ext)syncChargeCorrectionStepper();",
+          "end": "        btn.textContent=lang==='en'?'Correct and recalculate':'訂正して再計算';});"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "          [t().extFeeLbl, charges.extensionFee, false]",
+          "end": "        html += '<div class=\"tg-fees\" aria-label=\"'+esc(lang==='en'?'Checkout charge breakdown':'会計料金内訳')+'\">'"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "          // Entry fees follow the registered headcount; no direct amount edit.",
+          "end": "          var feeEdit=feeKind?'<button type=\"button\" class=\"entry-edit-btn fee-charge-edit\" title=\"'+esc(lang==='en'?'Correct charge':'料金訂正')+'\" aria-label=\"'+esc(lang==='en'?'Correct charge':'料金訂正')+'\" onclick=\"openChargeCorrection('+esc(JSON.stringify(tn))+','+esc(JSON.stringify(feeKind))+')\">✎</button>':'';"
+        },
+        {
+          "path": "docs/yuwaku/test/admin.html",
+          "start": "        { ja: '⑦ 入場料の明細行にある「入場時間」で入場時刻を修正できます。「人数訂正」で人数を変更すると入場料は自動再計算されるため、入場料の金額を直接編集するボタンはありません。年・月・日・時（24時間）・分を選んで「保存して料金を再計算」を押すと、店舗のタイムゾーンで通常/VIP延長料金を再計算し、注文の記録日時は変更しません。商品明細および通常・VIPの延長回数は訂正できますが、VIP基本料金は席の設定に従って自動計算され、注文管理では変更できません。', en: '⑦ Use Entry time on the entry-fee line to correct the visit clock. Changing guests with Correct guests recalculates entry fees automatically; there is no direct entry-fee amount edit button. Choose Year, Month, Day, Hour (24h), and Minute and save to recalculate standard/VIP extensions in the store time zone without changing order timestamps. Order items and standard/VIP extension counts can be corrected. The VIP base charge is calculated from seat settings and cannot be edited in Orders.' },",
+          "end": "        { ja: '⑧ 商品明細の訂正では数量と訂正理由のみ変更できます。注文済みの単価は変更できません。数量0はその商品の全数取消となり、最後の1商品を取り消す場合は既存の注文取消と承認フローへ進みます。別端末で変更された場合は再読込してから訂正してください。', en: '⑧ Correcting an ordered item changes only quantity and the required reason; the original unit price cannot be edited. Quantity zero cancels all units of that item. For the last item, use the existing whole-order void and approval flow. Reload before correcting an order changed on another device.' }"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "    /* Entry fee has two action buttons, so all three cells fit on one row. */",
+          "end": "      .tg-fees-included .tg-fees-actions{display:none;}"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "    .charge-stepper{display:flex;align-items:stretch;gap:10px;margin-bottom:8px;}",
+          "end": "    .entry-time-date{display:flex;gap:6px;align-items:start;min-width:0;}"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "      <div id=\"chargeCorrectionStepper\" class=\"charge-stepper\" role=\"group\" aria-labelledby=\"chargeCorrectionValueLbl\" hidden>",
+          "end": "      <p id=\"chargeCorrectionHint\" style=\"font-size:12px;color:#64748b;margin:0 0 10px;line-height:1.5;\"></p>"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "      if(correctionIsBlocked(table)||!['extension_delta','vip_extension_delta'].includes(kind))return;",
+          "end": "      var amount=rows.reduce(function(sum,o){return sum+(Number(o.price)||0);},0);"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "      input.hidden=ext;",
+          "end": "      document.getElementById('chargeCorrectionReason').value='';"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "    function syncChargeCorrectionStepper(){",
+          "end": "    window.closeChargeCorrection=function(){"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "      chargeCorrectionSaving=true;btn.disabled=true;btn.textContent=t().processing;err.textContent='';",
+          "end": "      API.post('correctChargeLine',{token:TOKEN,table:edit.table,kind:edit.kind,"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "        if(ext)syncChargeCorrectionStepper();",
+          "end": "        btn.textContent=lang==='en'?'Correct and recalculate':'訂正して再計算';});"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "          [t().extFeeLbl, charges.extensionFee, false]",
+          "end": "        html += '<div class=\"tg-fees\" aria-label=\"'+esc(lang==='en'?'Checkout charge breakdown':'会計料金内訳')+'\">'"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "          // Entry fees follow the registered headcount; no direct amount edit.",
+          "end": "          var feeEdit=feeKind?'<button type=\"button\" class=\"entry-edit-btn fee-charge-edit\" title=\"'+esc(lang==='en'?'Correct charge':'料金訂正')+'\" aria-label=\"'+esc(lang==='en'?'Correct charge':'料金訂正')+'\" onclick=\"openChargeCorrection('+esc(JSON.stringify(tn))+','+esc(JSON.stringify(feeKind))+')\">✎</button>':'';"
+        },
+        {
+          "path": "mobile-app/web/admin.html",
+          "start": "        { ja: '⑦ 入場料の明細行にある「入場時間」で入場時刻を修正できます。「人数訂正」で人数を変更すると入場料は自動再計算されるため、入場料の金額を直接編集するボタンはありません。年・月・日・時（24時間）・分を選んで「保存して料金を再計算」を押すと、店舗のタイムゾーンで通常/VIP延長料金を再計算し、注文の記録日時は変更しません。商品明細および通常・VIPの延長回数は訂正できますが、VIP基本料金は席の設定に従って自動計算され、注文管理では変更できません。', en: '⑦ Use Entry time on the entry-fee line to correct the visit clock. Changing guests with Correct guests recalculates entry fees automatically; there is no direct entry-fee amount edit button. Choose Year, Month, Day, Hour (24h), and Minute and save to recalculate standard/VIP extensions in the store time zone without changing order timestamps. Order items and standard/VIP extension counts can be corrected. The VIP base charge is calculated from seat settings and cannot be edited in Orders.' },",
+          "end": "        { ja: '⑧ 商品明細の訂正では数量と訂正理由のみ変更できます。注文済みの単価は変更できません。数量0はその商品の全数取消となり、最後の1商品を取り消す場合は既存の注文取消と承認フローへ進みます。別端末で変更された場合は再読込してから訂正してください。', en: '⑧ Correcting an ordered item changes only quantity and the required reason; the original unit price cannot be edited. Quantity zero cancels all units of that item. For the last item, use the existing whole-order void and approval flow. Reload before correcting an order changed on another device.' }"
+        },
+        {
+          "path": "src/chargeAdjustments.js",
+          "start": "// Direct VIP base changes are no longer allowed: its amount is fixed by the",
+          "end": "const MAX_AMOUNT = 1000000000;"
+        }
+      ],
+      "expected": {
+        "entryFeeCorrection": {
+          "directEdit": false,
+          "computedFromGuests": true
+        },
+        "vipBaseCorrection": {
+          "directEdit": false,
+          "seatAmountFixed": true
+        },
+        "extensionCorrection": {
+          "stepper": true,
+          "requiresReason": true
+        }
+      },
+      "preserve": [
+        "tenant-safe fee adjustment CAS",
+        "amount and revision checked in D1",
+        "corrected extension units contribute to final receipt",
+        "other tenant unaffected"
+      ],
+      "oracles": [
+        {
+          "path": "test/auto-ci/admin-order-charge-inclusive-display.test.mjs",
+          "marker": "negative control catches original missing-charge defect",
+          "lane": "auto"
+        },
+        {
+          "path": "test/auto-ci/admin-line-correction-browser.test.mjs",
+          "marker": "Chrome real buttons and forms submit",
+          "lane": "web"
+        },
+        {
+          "path": "test/auto-ci/charge-line-adjustments.test.mjs",
+          "marker": "VIP extension is adjustable",
+          "lane": "business"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "vip-base-edit-must-not-appear",
+          "path": "test/auto-ci/admin-order-charge-inclusive-display.test.mjs",
+          "marker": "VIP base charge cannot be corrected from the Orders view"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-232",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-232"
+      ],
+      "provenance": "Owner acceptance: getOrdersByTable must provide server-calculated, visit-bound billed entry/extension/VIP fees from live party/VIP state and signed adjustments, preserving the historic orders array shape.",
+      "risk": "P0",
+      "scope": [
+        {
+          "path": "src/gasApi.js",
+          "start": "import { applyChargeAdjustments, getTableChargeAdjustments, setChargeLineAdjustment } from './chargeAdjustments.js';",
+          "end": "import { registerStaffPush, unregisterStaffPush, notifyNewStaffCall, staffPushDeliveryConfigured } from './staffPush.js';"
+        },
+        {
+          "path": "src/gasApi.js",
+          "start": "// 注文状況に表示する会計見込み料金。会計確定と同じ人数履歴・VIPセッション・",
+          "end": "async function getTableCheckoutStampGas(db, storeId, table) {"
+        },
+        {
+          "path": "src/gasApi.js",
+          "start": "    case 'getOrdersByTable': {",
+          "end": "    case 'getTableCheckoutStamp': await requireTable(body.table); return { data: await getTableCheckoutStampGas(db, storeId, body.table) };"
+        },
+        {
+          "path": "src/gasApi.js",
+          "start": "    else envelope = { ok: true, data: result.data,",
+          "end": "    // 2026-08-25追加: 「ログイン保持時間は設定画面に持ち、操作があればログイン状態は保持したい」"
+        }
+      ],
+      "expected": {
+        "feeSnapshot": {
+          "entryFee": 100,
+          "extensionFee": 40,
+          "vipCharge": 500,
+          "vipExtensionFee": 30
+        },
+        "noActiveOrders": {
+          "feeAmount": 0
+        },
+        "tableAuthorization": {
+          "tableTokenRequired": true
+        }
+      },
+      "preserve": [
+        "GAS response data array compatibility",
+        "table access boundary",
+        "no D1 write from status read",
+        "checkout settlement remains authoritative"
+      ],
+      "oracles": [
+        {
+          "path": "test/auto-ci/order-status-fee-breakdown-browser.test.mjs",
+          "marker": "server uses active visit and fee clocks",
+          "lane": "auto"
+        },
+        {
+          "path": "test/auto-ci/order-status-fee-breakdown-browser.test.mjs",
+          "marker": "My orders: included values are parenthesized",
+          "lane": "web"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "empty-seat-no-billed-fees",
+          "path": "test/auto-ci/order-status-fee-breakdown-browser.test.mjs",
+          "marker": "no orders produces zero fees"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-233",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-233"
+      ],
+      "provenance": "Owner requires resilient management UI after failed or expired login; index and manage entrypoints must share authenticated home-screen behaviour and recovery handling.",
+      "risk": "P1",
+      "scope": [
+        {
+          "path": "mobile-app/web/index.html",
+          "start": "    var returnAfterFreshLogin=false;",
+          "end": "    function showHub(allowed, plan, accountOwner){"
+        },
+        {
+          "path": "mobile-app/web/index.html",
+          "start": "      restoreExpiredPageAfterLogin(lastAllowed);",
+          "end": "    function deletionDeadlineText(value){"
+        },
+        {
+          "path": "mobile-app/web/index.html",
+          "start": "        returnAfterFreshLogin=true;",
+          "end": "        if (r.me && normalizePlanCode(r.me.plan)!=='free') { window.izkManageOfflineStatus.markVerified(); showHub(r.me.roleAllowed || r.me.allowed || {}, r.me.plan, r.me.accountOwner); }"
+        }
+      ],
+      "expected": {
+        "loginFailure": {
+          "recoverable": true
+        },
+        "sessionExpired": {
+          "returnToLogin": true
+        },
+        "homeEntryParity": {
+          "sameControls": true
+        }
+      },
+      "preserve": [
+        "no stale authenticated page after expiry",
+        "no credential re-use from failed requests",
+        "consistent management home entry behaviour"
+      ],
+      "oracles": [
+        {
+          "path": "test/auth_client_regression_test.mjs",
+          "marker": "current unauthorized clears session and settles promise",
+          "lane": "business"
+        },
+        {
+          "path": "test/mobile_navigation_test.mjs",
+          "marker": "新規店舗登録の必須項目",
+          "lane": "auto"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "expired-auth-must-clear",
+          "path": "test/auth_client_regression_test.mjs",
+          "marker": "old unauthorized cannot delete/re-route new login"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-234",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-234"
+      ],
+      "provenance": "Owner required full account erasure including personal data. Every newer tenant-owned table introduced by canonical migrations must be erased under tenant scope without leaving customer records.",
+      "risk": "P0",
+      "scope": [
+        {
+          "path": "src/accountDeletion.js",
+          "start": "  'coupon_usage', 'coupons', 'discount_rules',",
+          "end": "  'tenant_write_admissions', 'tenant_runtime_state',"
+        }
+      ],
+      "expected": {
+        "storeOwnedTables": {
+          "fullyCovered": true,
+          "missing": 0
+        },
+        "tenantIsolation": {
+          "mustNotDeleteOtherStores": true
+        },
+        "auditRetention": {
+          "unscopedOperationalAuditRemoved": false
+        }
+      },
+      "preserve": [
+        "child-to-parent delete order",
+        "global rate-limit and deletion audit retained by policy",
+        "tenant store_id scoped writes only",
+        "foreign stores never touched"
+      ],
+      "oracles": [
+        {
+          "path": "test/store_compliance_test.mjs",
+          "marker": "migration上の店舗専用store_idテーブルを完全削除実装が明示的に扱う",
+          "lane": "business"
+        },
+        {
+          "path": "test/tenant_isolation_test.mjs",
+          "marker": "reverse isolation: B token + body.storeId=A is rejected",
+          "lane": "auto"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "cross-tenant-erasure-prohibited",
+          "path": "test/store_compliance_test.mjs",
+          "marker": "global rate-limit/cache and deletion audit are expressly excluded from store erasure"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-195",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-195"
+      ],
+      "provenance": "User's November 21 iOS 1.1 build 180 cold-start getSettings recording and November 22 requirement: read-only calls must recover after a WebView or Native transport outage, show an actionable connection state, and never replay paid or checkout writes.",
+      "risk": "P0",
+      "scope": [
+        {
+          "path": "mobile-app/web/api.js",
+          "start": "  function _fetchReadOnce(body, ms, retryTransport) {",
+          "end": "    const dedupBody ="
+        },
+        {
+          "path": "mobile-app/web/api.js",
+          "start": "          // A failure on WebView must NOT send its second attempt through",
+          "end": "        } catch (e2) {"
+        }
+      ],
+      "expected": {
+        "webviewReadFailure": {
+          "alternateNativeAttempt": true,
+          "secondWebviewAttempt": false
+        },
+        "nativeReadFailure": {
+          "alternateWebViewAttempt": true
+        },
+        "readTransportBothFailed": {
+          "resultClaimedSuccessful": false,
+          "diagnosticsRetained": true
+        },
+        "businessWriteTransportError": {
+          "automaticReplay": false
+        }
+      },
+      "preserve": [
+        "identity and session generation boundaries",
+        "single bounded read retry",
+        "never replay order, payment, or credit mutations",
+        "retain truthful diagnostic error for both failed transports"
+      ],
+      "oracles": [
+        {
+          "path": "test/auto-ci/announcement-ack-native-failover.test.mjs",
+          "marker": "cold management getSettings recovers from WebView failure through native read, not a second WebView attempt",
+          "lane": "auto"
+        },
+        {
+          "path": "test/auto-ci/announcement-ack-native-failover.test.mjs",
+          "marker": "an unrelated write is never replayed on transport failure",
+          "lane": "business"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "dual-transport-failure-not-success",
+          "path": "test/auto-ci/announcement-ack-native-failover.test.mjs",
+          "marker": "both failed read transports reject, retain diagnostics and never claim a successful boot read"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-196",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-196"
+      ],
+      "provenance": "User's November 22 instruction to capture all app and network errors, classify them in the management dashboard before filtering, retain diagnostic evidence, and route monitoring to the operator. Full store deletion must erase tenant-specific triage rules as well.",
+      "risk": "P0",
+      "scope": [
+        {
+          "path": "control-plane/0022_operational_error_triage.sql",
+          "start": "-- Platform operator triage for EVERY recorded failed diagnostic.",
+          "end": "__EOF__"
+        },
+        {
+          "path": "src/operationalErrorTriage.js",
+          "start": "// Platform-admin-only classification of allowlisted operational error metadata.",
+          "end": "__EOF__"
+        },
+        {
+          "path": "src/controlPlaneTenantErasure.js",
+          "start": "const OWNED_TABLES = Object.freeze([",
+          "end": "async function countTenantControlReferences("
+        },
+        {
+          "path": "src/controlPlaneWorker.js",
+          "start": "import {runOperationalErrorSpikeCheck,readErrorSpikeState}",
+          "end": "import {safeTrace"
+        },
+        {
+          "path": "src/controlPlaneWorker.js",
+          "start": "      if (url.pathname === '/internal/operator/diagnostics/triage') {",
+          "end": "      if (url.pathname.startsWith('/internal/operator/announcements/')) {"
+        },
+        {
+          "path": "src/hybridPublicRouter.js",
+          "start": "      'getPlatformUsage', 'getAiCreditOperationalStatus', 'getOperationalDiagnostics',",
+          "end": "      'publishAiPrompt', 'rollbackAiPrompt'"
+        },
+        {
+          "path": "src/index.js",
+          "start": "async function handleOperationalErrorTriage(body,env,action){",
+          "end": "async function handleGetAiCreditOperatorHistory(body,env){"
+        },
+        {
+          "path": "src/index.js",
+          "start": "  getOperationalDiagnostics: handleGetOperationalDiagnostics,",
+          "end": "  getAiCreditOperatorHistory: handleGetAiCreditOperatorHistory,"
+        },
+        {
+          "path": "src/index.js",
+          "start": "const ROUTE_PLATFORM_ACTIONS = new Set([",
+          "end": "  'publishAiPrompt', 'rollbackAiPrompt'"
+        },
+        {
+          "path": "src/operationalErrorSpike.js",
+          "start": "  // A confirmed benign/expected failure remains visible in the raw archive,",
+          "end": "  const recent=Number(row?.recent)"
+        }
+      ],
+      "expected": {
+        "rawFailureAudit": {
+          "eventsRemainAvailable": true,
+          "unknownErrorsListed": true
+        },
+        "operatorReview": {
+          "platformAdminRequired": true,
+          "serviceSecretRequired": true,
+          "classificationAudited": true
+        },
+        "markedNoIssue": {
+          "originalLogPreserved": true,
+          "monitorMayExclude": true
+        },
+        "fullStoreErasure": {
+          "tenantTriageHistoryRemoved": true,
+          "otherStoresUntouched": true
+        }
+      },
+      "preserve": [
+        "no cross-tenant or unprivileged diagnostic triage",
+        "no deletion of immutable diagnostic events when monitoring is excluded",
+        "existing error-spike delivery and idempotency",
+        "older Control D1 schema compatibility before additive migration"
+      ],
+      "oracles": [
+        {
+          "path": "test/operational_error_triage_test.mjs",
+          "marker": "all failed client and server errors are visible even if each occurs once",
+          "lane": "auto"
+        },
+        {
+          "path": "test/operational_error_triage_test.mjs",
+          "marker": "public platform API actually routes list and classify through Hybrid Router and Control D1",
+          "lane": "business"
+        },
+        {
+          "path": "test/operational_error_spike_test.mjs",
+          "marker": "operator-excluded failure keeps its log but never inflates the global email spike",
+          "lane": "business"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "forged-signature-must-not-hide-monitoring",
+          "path": "test/operational_error_triage_test.mjs",
+          "marker": "a forged/unseen error pattern cannot become a silent monitoring exclusion"
+        },
+        {
+          "id": "operator-auth-required",
+          "path": "test/operational_error_triage_test.mjs",
+          "marker": "operator triage classification requires Control service authorization"
+        }
+      ]
+    },
+    {
+      "id": "IZK-UT-235",
+      "revision": 1,
+      "sourceRequirements": [
+        "IZK-UT-235"
+      ],
+      "provenance": "Owner requested first public iOS App Store release readiness; Apple automatic renewal subscription review requires consumers to access correct Terms of Use and Privacy Policy within the purchase flow in both Japanese and English.",
+      "risk": "P1",
+      "scope": [
+        {
+          "path": "mobile-app/web/subscription.html",
+          "start": "<section class=\"card\" id=\"subscriptionLegalLinks\"",
+          "end": "<section class=\"card\" id=\"aiCreditsCard\""
+        }
+      ],
+      "expected": {
+        "japaneseSubscriptionDisclosure": {
+          "termsLinkVisible": true,
+          "privacyLinkVisible": true
+        },
+        "englishSubscriptionDisclosure": {
+          "termsLinkVisible": true,
+          "privacyLinkVisible": true
+        },
+        "reviewCompliance": {
+          "usesPublishedCanonicalUrls": true
+        }
+      },
+      "preserve": [
+        "app store product prices always resolved from the store",
+        "no local Pro entitlement grant",
+        "existing free/trial/restore controls",
+        "no unsupported trial or subscription promises"
+      ],
+      "oracles": [
+        {
+          "path": "test/store_listing_test.mjs",
+          "marker": "Apple自動更新購読の購入画面から日英の利用規約・プライバシーへ直接アクセスできる",
+          "lane": "auto"
+        }
+      ],
+      "negativeControls": [
+        {
+          "id": "missing-terms-or-privacy-blocks-compliance",
+          "path": "test/store_listing_test.mjs",
+          "marker": "Apple自動更新購読を有効化した場合、App Store日英説明に正本の利用規約・プライバシーURLを必須とする"
         }
       ]
     }
