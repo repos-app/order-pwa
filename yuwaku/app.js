@@ -12,7 +12,7 @@
       tblTitle:'Select a location', tblMsg:'Staff may select a location here. Guests must scan the signed QR code at their location.', tblGo:'Continue to order',
       partyTitle:'How many guests?', partyLabel:'Guests', partyChoose:'Select party size', partyMsg:'Used for entry and extension fee billing. The first confirmed order starts the visit.', partyMsgEntry:'Used for entry fee billing. The first confirmed order starts the visit.', partyMsgExtension:'Used for extension fee billing. The first confirmed order starts the visit.', partyGo:'OK',
       partyChange:'Change', partySave:'Save', partyLoadFailed:'Could not confirm the current party size. Please reopen this location.', partySaveFailed:'Could not save the party size. Please try again.', partySaveFirst:'Save the changed party size before starting.', partyStateChanged:'The party size or checkout status changed. Please reopen this location.',
-      memberTitle:'Member (points)', memberSub:'Enter your phone to earn points. For privacy, balance checks and point use are handled by staff.', check:'Register', usePoints:'Use points', points:'pts', discountLbl:'Points', earned:'pts earned',
+      memberTitle:'Member', memberSub:'Enter your phone number to associate this order with your visit history.', check:'Register', usePoints:'', points:'', discountLbl:'Discount', earned:'',
       couponTitle:'Coupon / Voucher', couponSub:'Enter a code to get a discount.', apply:'Apply', remove:'Remove coupon', close:'Close', couponLbl:'Coupon',
       cpApplied:'Applied', cpEmpty:'Enter a code', cpNotfound:'Code not found', cpInactive:'Not available', cpExpired:'Expired', cpNot_started:'Coupon is not valid yet.', cpLimit:'Usage limit reached', cpMin:'Minimum order not met', cpInvalid:'Invalid code',
       optChoose:'Order options', optAdd:'Add to order', optQty:'Qty', optRequired:'required', optPick:'Please choose the required options.', optInCart:'In your order', optClose:'Close',
@@ -24,7 +24,7 @@
       stTitle:'My orders', stSubLbl:'Subtotal', stSvcInclLbl:'Service charge (included)', stSvcExclLbl:'Service charge', stTaxInclLbl:'{tax} (included)', stTaxExclLbl:'{tax}', stEntryLbl:'Entry fee', stExtensionLbl:'Extension fee', stVipLbl:'VIP base charge', stVipExtensionLbl:'VIP extension', stTotalLbl:'Unpaid total', stRefresh:'Refresh', stEmpty:'No orders yet for this table.', stPending:'Preparing', stServed:'Served',
       taxInclText:'Prices include {tax} {v}%.', taxExclText:'{tax} {v}% will be added at checkout.',
       svcInclText:'Prices include a {v}% service charge.', svcExclText:'A {v}% service charge applies separately.', checkoutEstimateLbl:'Estimated total at checkout',
-      btnMember:'Rewards', btnCoupon:'Coupon', btnCall:'Call', btnBill:'Bill', btnStatus:'Orders', btnFeedback:'Rate',
+      btnMember:'Member', btnCoupon:'Coupon', btnCall:'Call', btnBill:'Bill', btnStatus:'Orders', btnFeedback:'Rate',
       doneTitle:'Thank you!', doneMsg:'Your bill has been settled. To order again, please scan the location QR code once more.',
       mgmtBack:'← Manage' },
     ja: { order:'ご注文', total:'合計', all:'すべて', send:'注文する', empty:'商品を選んでください', sampleTag:'サンプル', sampleMix:'サンプル商品と通常商品は同じ注文に入れられません。',
@@ -36,7 +36,7 @@
       tblTitle:'席を選択', tblMsg:'スタッフはここで席を選べます。お客様は席の署名付きQRコードを読み取ってください。', tblGo:'注文へ進む',
       partyTitle:'ご来店人数は？', partyLabel:'人数', partyChoose:'人数を選択', partyMsg:'入場料・延長料の請求に使用します。最初の注文確定時から入場開始です。', partyMsgEntry:'入場料の請求に使用します。最初の注文確定時から入場開始です。', partyMsgExtension:'延長料の請求に使用します。最初の注文確定時から入場開始です。', partyGo:'OK',
       partyChange:'変更', partySave:'保存', partyLoadFailed:'現在の人数を確認できませんでした。席を選び直してください。', partySaveFailed:'人数を保存できませんでした。再度お試しください。', partySaveFirst:'人数変更を保存してから開始してください。', partyStateChanged:'人数または会計状態が変わりました。席を選び直してください。',
-      memberTitle:'会員（ポイント）', memberSub:'電話番号を入力するとポイントが貯まります。残高確認・利用は個人情報保護のためスタッフへお申し付けください。', check:'登録', usePoints:'ポイントを使う', points:'pt', discountLbl:'ポイント割引', earned:'pt 獲得',
+      memberTitle:'会員', memberSub:'電話番号を入力すると、この注文を来店履歴と紐づけます。', check:'登録', usePoints:'', points:'', discountLbl:'割引', earned:'',
       couponTitle:'クーポン／バウチャー', couponSub:'コードを入力すると割引されます。', apply:'適用', remove:'クーポンを外す', close:'閉じる', couponLbl:'クーポン',
       cpApplied:'適用しました', cpEmpty:'コードを入力してください', cpNotfound:'コードが見つかりません', cpInactive:'利用できません', cpExpired:'期限切れ', cpNot_started:'このクーポンは利用開始日前です。', cpLimit:'利用上限に達しています', cpMin:'最低注文額に達していません', cpInvalid:'無効なコード',
       optChoose:'注文選択', optAdd:'注文に追加', optQty:'数量', optRequired:'必須', optPick:'必須オプションを選択してください。', optInCart:'注文内', optClose:'閉じる',
@@ -55,7 +55,7 @@
 
   var state = {
     lang: 'en', settings: {}, menu: [], cats: [], currentCat: 'all', ranking: [],
-    cart: {}, optLines: [], table: '', member: null, usePoints: false, coupon: null,
+    cart: {}, optLines: [], table: '', member: null, coupon: null,
     commissionOrderEnabled: false,
     tableLocked: false,      // true = 卓番号はURLのQRで固定済み（客はタップで変更不可）
     checkoutStamp: 0,        // このセッション開始時点の「最終会計時刻」基準値
@@ -181,18 +181,13 @@
       couponDiscount = Math.max(0, Math.min(couponDiscount, base));
     }
     var afterCoupon = base - couponDiscount;
-    // ポイント割引（クーポン後の残額に対して）
+    // Retired points always use zero; keep legacy backend field for compatibility.
     var discount = 0, pointsUsed = 0;
-    if (state.usePoints && state.member && state.member.points > 0) {
-      var rv = Number(state.settings.loyaltyRedeemValue) || 1;
-      discount = Math.min(state.member.points * rv, afterCoupon);
-      pointsUsed = Math.round(discount / rv);
-    }
     return { sub: sub, service: service, tax: tax, couponDiscount: couponDiscount, discount: discount, pointsUsed: pointsUsed, total: afterCoupon - discount };
   }
 
   // 会計時の内訳を概算表示するためのヘルパー（admin.html の breakdown() と同じロジック）。
-  // 「注文状況」画面はまだ会計前なので、ここでの結果はあくまで見込み額（クーポン・ポイント・割引は未反映）。
+  // 「注文状況」画面はまだ会計前なので、ここでの結果はあくまで見込み額（クーポン・割引は未反映）。
   function payBreakdown(sub) {
     var svcRate = Number(state.settings.serviceRate) || 0;
     var taxRate = Number(state.settings.taxRate) || 0;
@@ -211,7 +206,7 @@
   // ---- 描画 ----
 
   // 注文登録にはサービス料を含めず、会計見込み額だけ既存の会計計算で表示する。
-  // クーポン適用後の小計がサービス料/VATの計算基準。ポイント割引は会計時に別途減算。
+  // クーポン適用後の小計がサービス料/VATの計算基準。クーポン適用後の計算を維持。
   function orderCheckoutEstimate(b) {
     var taxableSubtotal = Math.max(0, b.sub - (b.couponDiscount || 0));
     var pay = payBreakdown(taxableSubtotal);
@@ -691,9 +686,9 @@
     });
     if (!items.length) { showErr(x.empty); return; }
     if (hasSample && hasRegular) { showErr(x.sampleMix); return; }
-    if (hasSample) { state.coupon=null; state.usePoints=false; updateCouponBtn(); }
+    if (hasSample) { state.coupon=null; updateCouponBtn(); }
     var b = breakdown();
-    var order = { tableNumber: state.table, items: items, totalPrice: b.total, phone: (!hasSample && state.member ? state.member.phone : ''), pointsUsed: (!hasSample && state.usePoints ? b.pointsUsed : 0),
+    var order = { tableNumber: state.table, items: items, totalPrice: b.total, phone: (!hasSample && state.member ? state.member.phone : ''), pointsUsed: 0,
       coupon: (!hasSample && state.coupon ? state.coupon.code : ''), couponDiscount: (!hasSample ? (b.couponDiscount || 0) : 0) };
     var checkoutPreview = orderCheckoutEstimate(b);
     var serviceEnabled = Number(state.settings.serviceRate) > 0;
@@ -731,13 +726,6 @@
       }
       var printWarning = (typeof result === 'string' && result.indexOf('sent_with_warning:') === 0) ? result.slice(18) : '';
       var earnedTxt = '';
-      if (order.phone) {
-        var rate = Number(state.settings.loyaltyEarnRate) || 20;
-        var earned = Math.floor((Number(order.totalPrice) || 0) / rate);
-        if (state.member) state.member.points = Math.max(0, state.member.points - (order.pointsUsed || 0) + earned);
-        state.usePoints = false;
-        if (earned > 0) earnedTxt = '　🎁+' + earned + x.points;
-      }
       state.cart = {}; state.optLines = []; state.coupon = null; updateCouponBtn(); renderMenu(); updateTotal();
       _submitRetryKey = ''; _submitRetryClientId = ''; showSubmitError('');
       var title = result === 'queued' ? x.queuedTitle : (paid ? x.paidTitle : x.okTitle);
@@ -1114,7 +1102,7 @@
     $('memTitle').textContent = x.memberTitle;
     $('memSub').textContent = x.memberSub;
     $('memLookup').textContent = x.check;
-    $('memUseLabel').textContent = x.usePoints;
+
     $('memClose').textContent = (state.lang === 'ja' ? '閉じる' : 'Close');
     if (state.member) { $('memPhone').value = state.member.phone; showMemberInfo(); } else { $('memInfo').style.display = 'none'; }
     $('memberModal').classList.add('show');
@@ -1122,11 +1110,11 @@
   function showMemberInfo() {
     if (!state.member) { $('memInfo').style.display = 'none'; return; }
     var x = t();
-    state.usePoints = false;
+
     $('memName').textContent = state.lang === 'ja' ? '電話番号を登録しました' : 'Phone number registered';
-    $('memPoints').textContent = '';
-    $('memUse').checked = false;
-    $('memUse').parentElement.style.display = 'none';
+
+
+
     $('memBdayLbl').parentElement.style.display = 'none';
     $('memInfo').style.display = 'block';
   }
@@ -1246,7 +1234,8 @@
         return group && (group.commissionType==='recipient_charge'||group.kind==='recipient_charge');
       });
     });
-    if (state.settings.loyaltyEnabled === 'on' || state.settings.loyaltyEnabled === true || state.settings.loyaltyEnabled === 'true') $('memberBtn').style.display = '';
+    $('memberBtn').style.display = r.memberTrackingEnabled === true ? '' : 'none';
+    if (r.memberTrackingEnabled !== true) state.member = null;
     var cats = [], catLabels = {};
     state.menu.forEach(function (it) { var c = it['カテゴリ']; if (c && cats.indexOf(c) === -1) cats.push(c); if(c){ var pair=catLabels[c]||(catLabels[c]={ja:'',en:''});if(!pair.ja)pair.ja=String(it['カテゴリ_JA']||'').trim();if(!pair.en)pair.en=String(it['カテゴリ_EN']||'').trim();} });
     state.cats = cats; state.catLabels = catLabels;
@@ -1298,7 +1287,7 @@
     $('cpApply').addEventListener('click', applyCoupon);
     $('cpRemove').addEventListener('click', removeCoupon);
     $('cpClose').addEventListener('click', function () { $('couponModal').classList.remove('show'); });
-    $('memUse').addEventListener('change', function () { state.usePoints = this.checked; updateTotal(); });
+
     $('memClose').addEventListener('click', function () { $('memberModal').classList.remove('show'); });
     $('memBdaySave').addEventListener('click', saveMemberBirthday);
     $('optAdd').addEventListener('click', addOptLine);

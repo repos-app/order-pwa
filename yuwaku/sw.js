@@ -138,7 +138,7 @@ const CACHE_PREFIX = 'yuwaku-production-';
 // v327: expose independent phone/tablet menu grid settings in Menu Editor.
 // v332: use data-only Refresh on ten management screens and invalidate old header/pages.
 // v334: deliver data-only Refresh and retain painted content on another ten screens.
-const CACHE = CACHE_PREFIX + 'v338';
+const CACHE = CACHE_PREFIX + 'v339';
 const SHELL = [
   './',
   './index.html',
