@@ -1,4 +1,4 @@
-const CACHE = 'izakanpai-public-order-production-v14';
+const CACHE = 'izakanpai-public-order-production-v15';
 const SHELL = [
   './',
   './index.html',
